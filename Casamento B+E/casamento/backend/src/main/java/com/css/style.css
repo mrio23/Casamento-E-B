@@ -1,0 +1,790 @@
+
+/* =========================================
+   EDUARDO & BRUNA
+   Charming Natural Wedding
+========================================= */
+
+
+/* 1. CONFIGURAÇÕES GERAIS */
+
+:root {
+    --color-background: #F8F6F0;
+    --color-cream: #F0EBDD;
+    --color-sand: #E8E2D5;
+
+    --color-olive: #78816A;
+    --color-olive-dark: #414B39;
+
+    --color-gold: #B49B76;
+
+    --color-text: #41453B;
+    --color-text-light: #77786D;
+    --color-white: #FFFFFF;
+
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --transition: all 0.3s ease;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+button,
+input {
+    font: inherit;
+}
+
+
+button {
+    cursor: pointer;
+}
+
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* 2. CABEÇALHO */
+
+.header {
+    width: 100%;
+    background-color: rgba(248, 246, 240, 0.96);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    border-bottom: 1px solid rgba(120, 129, 106, 0.12);
+}
+
+
+.navigation {
+    max-width: 1400px;
+    min-height: 85px;
+
+    margin: 0 auto;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.logo {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    color: var(--color-olive-dark);
+    letter-spacing: 2px;
+}
+
+
+.logo span {
+    color: var(--color-gold);
+    font-style: italic;
+}
+
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    list-style: none;
+}
+
+
+.nav-links a {
+    font-size: 0.82rem;
+    color: var(--color-text-light);
+
+    transition: var(--transition);
+}
+
+
+.nav-links a:hover {
+    color: var(--color-olive);
+}
+
+
+.nav-button {
+    padding: 11px 23px;
+
+    border: 1px solid var(--color-olive);
+    border-radius: 2px;
+
+    color: var(--color-olive-dark);
+    font-size: 0.8rem;
+
+    transition: var(--transition);
+}
+
+
+.nav-button:hover {
+    background-color: var(--color-olive-dark);
+    color: var(--color-white);
+}
+
+
+/* 3. ELEMENTOS REUTILIZÁVEIS */
+
+.section-subtitle {
+    display: block;
+
+    color: var(--color-olive);
+    font-size: 0.72rem;
+
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+}
+
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-title);
+    font-weight: 400;
+}
+
+
+.section-heading {
+    max-width: 720px;
+
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+.section-heading h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+
+    color: var(--color-olive-dark);
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+}
+
+
+.section-heading p {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+
+    margin-bottom: 18px;
+}
+
+
+.primary-button {
+    display: inline-block;
+
+    padding: 15px 32px;
+
+    background-color: var(--color-olive-dark);
+    color: var(--color-white);
+
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+
+    border: 1px solid var(--color-olive-dark);
+    border-radius: 2px;
+
+    transition: var(--transition);
+}
+
+
+.primary-button:hover {
+    background-color: transparent;
+    color: var(--color-olive-dark);
+}
+
+
+/* 4. HERO - APRESENTAÇÃO */
+
+.hero {
+    min-height: 680px;
+
+    padding: 70px 9%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+    gap: 70px;
+
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+
+.hero-content {
+    max-width: 550px;
+}
+
+
+.hero h1 {
+    font-size: clamp(4rem, 7vw, 7rem);
+
+    color: var(--color-olive-dark);
+    line-height: 1.05;
+
+    margin-bottom: 25px;
+}
+
+
+.hero h1 span {
+    color: var(--color-gold);
+    font-style: italic;
+}
+
+
+.hero-description {
+    max-width: 420px;
+
+    color: var(--color-text-light);
+    font-size: 1rem;
+
+    margin-bottom: 32px;
+}
+
+
+.wedding-date {
+    margin-top: 45px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid var(--color-sand);
+}
+
+
+.wedding-date span {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--color-olive);
+}
+
+
+.wedding-date p {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    margin-top: 5px;
+}
+
+
+.hero-image {
+    width: 100%;
+    height: 570px;
+
+    overflow: hidden;
+    background-color: var(--color-sand);
+}
+
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.8s ease;
+}
+
+
+.hero-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* 5. NOSSA HISTÓRIA */
+
+.story {
+    padding: 120px 9%;
+
+    background-color: var(--color-cream);
+}
+
+
+.story .section-heading {
+    max-width: 750px;
+}
+
+
+.story .section-heading p {
+    line-height: 2;
+}
+
+
+.signature {
+    display: block;
+
+    margin-top: 35px;
+
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-style: italic;
+
+    color: var(--color-olive);
+}
+
+
+/* 6. INFORMAÇÕES DO CASAMENTO */
+
+.wedding {
+    padding: 120px 9%;
+}
+
+
+.wedding-details {
+    max-width: 1100px;
+
+    margin: 65px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+.detail-card {
+    padding: 45px 25px;
+
+    text-align: center;
+
+    border: 1px solid var(--color-sand);
+
+    background-color: rgba(255, 255, 255, 0.35);
+
+    transition: var(--transition);
+}
+
+
+.detail-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-gold);
+}
+
+
+.detail-icon {
+    display: block;
+
+    font-family: var(--font-title);
+    font-size: 2rem;
+
+    color: var(--color-gold);
+
+    margin-bottom: 20px;
+}
+
+
+.detail-card h3 {
+    font-size: 1.7rem;
+    color: var(--color-olive-dark);
+
+    margin-bottom: 10px;
+}
+
+
+.detail-card p {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+}
+
+
+/* 7. CONSULTA DE CONVIDADOS */
+
+.invitation {
+    padding: 120px 8%;
+
+    background-color: var(--color-olive-dark);
+
+    color: var(--color-white);
+}
+
+
+.invitation-content {
+    max-width: 650px;
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+.invitation .section-subtitle {
+    color: #C6B18D;
+}
+
+
+.invitation h2 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+}
+
+
+.invitation-content > p {
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 0.95rem;
+
+    margin-bottom: 40px;
+}
+
+
+.guest-form {
+    max-width: 450px;
+    margin: 0 auto;
+
+    text-align: left;
+}
+
+
+.guest-form label {
+    display: block;
+
+    font-size: 0.82rem;
+
+    margin-bottom: 10px;
+
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+.guest-form input {
+    width: 100%;
+    padding: 16px 18px;
+
+    background-color: var(--color-background);
+
+    border: 1px solid transparent;
+    border-radius: 2px;
+
+    outline: none;
+
+    color: var(--color-text);
+}
+
+
+.guest-form input:focus {
+    border-color: var(--color-gold);
+}
+
+
+.guest-form button {
+    width: 100%;
+
+    padding: 16px;
+
+    margin-top: 15px;
+
+    background-color: var(--color-gold);
+    color: var(--color-white);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 2px;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+
+.guest-form button:hover {
+    background-color: transparent;
+    color: var(--color-gold);
+}
+
+
+.guest-result {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+
+/* 8. LISTA DE PRESENTES */
+
+.gifts {
+    padding: 120px 9%;
+
+    background-color: var(--color-cream);
+}
+
+
+.gifts .primary-button {
+    margin-top: 25px;
+}
+
+
+/* 9. LOCALIZAÇÃO */
+
+.location {
+    padding: 120px 9%;
+}
+
+
+.location-content {
+    max-width: 1000px;
+    margin: 55px auto 0;
+}
+
+
+.location-placeholder {
+    min-height: 300px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background-color: var(--color-cream);
+
+    border: 1px solid var(--color-sand);
+}
+
+
+.location-placeholder span {
+    font-family: var(--font-title);
+    font-size: 2rem;
+
+    color: var(--color-olive-dark);
+}
+
+
+.location-placeholder p {
+    color: var(--color-text-light);
+    margin-top: 10px;
+}
+
+
+/* 10. RODAPÉ */
+
+.footer {
+    padding: 65px 9%;
+
+    background-color: var(--color-olive-dark);
+
+    color: var(--color-white);
+
+    text-align: center;
+}
+
+
+.footer-content h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+
+.footer-content h2 span {
+    color: var(--color-gold);
+    font-style: italic;
+}
+
+
+.footer-content p {
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 0.85rem;
+}
+
+
+.footer-message {
+    display: block;
+
+    margin-top: 35px;
+
+    color: var(--color-gold);
+
+    font-family: var(--font-title);
+    font-style: italic;
+    font-size: 1.2rem;
+}
+
+
+/* 11. RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 1024px) {
+
+    .navigation {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 60px 5%;
+        gap: 35px;
+    }
+
+    .hero-image {
+        height: 480px;
+    }
+
+}
+
+
+/* 12. RESPONSIVIDADE - CELULARES */
+
+@media (max-width: 768px) {
+
+    .navigation {
+        min-height: 75px;
+        padding: 0 6%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-button {
+        padding: 9px 15px;
+    }
+
+
+    .hero {
+        grid-template-columns: 1fr;
+
+        padding: 55px 7%;
+
+        gap: 40px;
+    }
+
+
+    .hero-content {
+        text-align: center;
+        margin: 0 auto;
+    }
+
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .hero-image {
+        height: 430px;
+        order: -1;
+    }
+
+
+    .wedding-date {
+        margin-top: 30px;
+    }
+
+
+    .story,
+    .wedding,
+    .invitation,
+    .gifts,
+    .location {
+        padding: 85px 7%;
+    }
+
+
+    .wedding-details {
+        grid-template-columns: 1fr;
+
+        margin-top: 40px;
+    }
+
+
+    .detail-card {
+        padding: 35px 20px;
+    }
+
+
+    .footer {
+        padding: 55px 7%;
+    }
+
+}
+
+
+/* 13. CELULARES PEQUENOS */
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+
+    .hero-image {
+        height: 350px;
+    }
+
+
+    .section-heading h2 {
+        font-size: 2.5rem;
+    }
+
+
+    .invitation h2 {
+        font-size: 2.8rem;
+    }
+
+
+    .footer-content h2 {
+        font-size: 2.4rem;
+    }
+
+}
+
+
+/* 14. ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
